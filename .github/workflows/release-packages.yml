@@ -50,6 +50,7 @@ concurrency:
 
 env:
   DSH_TELEMETRY_DISABLED: '1'
+  YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
   PACKAGING_CACHE_INPUTS: >-
     const m = require('./' + (process.env.DSH_PACKAGE_WORKSPACE ?? 'dsh-desktop-next') + '/package.json');
     [m.version, 'electron' + m.devDependencies.electron, 'builder' + m.devDependencies['electron-builder'], 'pnpm' + m.dependencies.pnpm].join('-')

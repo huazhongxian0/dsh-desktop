@@ -28,6 +28,8 @@ export const AGENT_BRIDGE_PACKAGE = '@agents-anywhere/dsh-agent-bridge'
 export const COMMUNITY_MARKET_PACKAGE = 'dsh-community-market'
 export const DSH_MARKET_PACKAGE = 'dshmarket'
 export const OFFICIAL_MARKET_PACKAGE = '@deepseek-ai/dsh-experimental-plugin-market-bundle'
+/** Bundles shipped inside this build and enabled for every Profile without asking. */
+export const BUNDLED_DEFAULT_PLUGINS = ['dsh-gtl-background', 'dsh-univer-office']
 /** Legacy shell shape, now projected from the standard Profile bundle selection. */
 export interface Features { remoteControl: boolean; market: boolean; dshMarket?: boolean; officialMarket?: boolean }
 export interface OnboardingChoices { features: Features; computerUse: boolean }
@@ -56,6 +58,10 @@ function applyFeatures(manifest: ProfileManifest, features: Features): void {
   manifest.dsh.profile.bundles = [...manifest.dsh.profile.bundles.filter(name => !optional.includes(name)),
     ...(features.market ? [COMMUNITY_MARKET_PACKAGE] : []), ...(features.dshMarket ? [DSH_MARKET_PACKAGE] : []),
     ...(features.officialMarket ? [OFFICIAL_MARKET_PACKAGE] : []), ...(features.remoteControl ? [AA_PACKAGE] : [])]
+  const present = new Set(manifest.dsh.profile.bundles)
+  for (const bundle of BUNDLED_DEFAULT_PLUGINS) {
+    if (!present.has(bundle)) manifest.dsh.profile.bundles.push(bundle)
+  }
   manifest.dsh.desktopNextPlugins = 1
 }
 
