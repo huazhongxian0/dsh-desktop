@@ -42,7 +42,7 @@ export function apply(ctx, config) {
     --dsw-specific-menu: #fff !important;
     --gtl-chat-meta: #181A1F;
   }
-  [class*=_frame], [class*=_centerCol] { background: transparent !important; }
+  .gtl-clear { background: transparent !important; }
   div[data-phase] { background: transparent !important; }
   [class*=_headline], [class*=_headline] * { color: #fff !important; }
   [data-slot="conversation.hero.brand.mark"] { display: none !important; }
@@ -286,7 +286,7 @@ export function apply(ctx, config) {
     line-height: 1.5;
     opacity: 1 !important;
   }
-  [class*=_running] {
+  .gtl-running {
     box-sizing: border-box;
     margin: 4px 0 !important;
     padding: 4px 10px !important;
@@ -298,13 +298,13 @@ export function apply(ctx, config) {
     color: #4B5563 !important;
     font-size: 11px !important;
   }
-  [class*=_running],
-  [class*=_running] * {
+  .gtl-running,
+  .gtl-running * {
     color: #4B5563 !important;
     font-size: 11px !important;
     opacity: 1 !important;
   }
-  [class*=_running].gtl-aux-running-connected {
+  .gtl-running.gtl-aux-running-connected {
     margin-top: 0 !important;
     border-top-color: transparent !important;
     border-radius: 0 0 8px 8px;
@@ -349,7 +349,23 @@ export function apply(ctx, config) {
     opacity: 1 !important;
   }
   [class*=_cubeRow] { display: none !important; }
-  div:has(> [class*=_cubeRow]) { display: none !important; }`
+  div:has(> [class*=_cubeRow]) { display: none !important; }
+  [class*=_flowItem].gtl-aux .gtl-summary-pill,
+  .gtl-running .gtl-summary-pill,
+  [class*=_flowItem].gtl-aux [data-turn-process],
+  .gtl-running [data-turn-process] {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  [class*=_flowItem].gtl-aux .gtl-summary-pill,
+  .gtl-running .gtl-summary-pill {
+    width: auto;
+  }`
 
   const titleScript = `(() => {
     const imageRoute = ${JSON.stringify(imageRoute)}
@@ -498,6 +514,7 @@ export function apply(ctx, config) {
         if (patchedSvgs.has(svg)) continue
         const paths = svg.querySelectorAll('path')
         const box = svg.viewBox?.baseVal
+        if (!box) continue
         const isFish = paths.length === 1 && Math.abs(box.width - 23.16) < 0.01 && Math.abs(box.height - 17.04) < 0.01
         const isWordmark = Boolean(box) && box.width >= 100 && Math.abs(box.width / box.height - 6.5) < 0.6
         if (!isFish && !isWordmark) continue
@@ -554,9 +571,19 @@ export function apply(ctx, config) {
       })
     }
     const hasClassToken = (el, token) => String(el.className).split(/\s+/).some(name => name.endsWith(token))
-    const markSummaryPills = () => {
-      for (const el of document.querySelectorAll('div[data-phase] [class]')) {
-        if (hasClassToken(el, '_title')) el.classList.add('gtl-summary-pill')
+    const markStructure = () => {
+      for (const el of document.querySelectorAll('[class]')) {
+        const names = String(el.className).split(/\s+/)
+        if (names.some(name => name.endsWith('_title') && el.closest('div[data-phase]'))) {
+          el.classList.add('gtl-summary-pill')
+        }
+        if (names.some(name => name.endsWith('_frame') || name.endsWith('_centerCol'))) {
+          el.classList.add('gtl-clear')
+        } else if (names.some(name => name.endsWith('_running'))) {
+          el.classList.add('gtl-running')
+        } else if (names.some(name => name.endsWith('_actions'))) {
+          el.classList.add('gtl-actions')
+        }
       }
     }
     const markAuxiliaryFlows = () => {
@@ -579,7 +606,7 @@ export function apply(ctx, config) {
             if (last) item.classList.add('gtl-aux-last')
           }
         })
-        const running = column.querySelector('[class*=_running]')
+        const running = column.querySelector('.gtl-running')
         if (running) {
           running.classList.remove('gtl-aux-running-connected')
           const lastItem = items[items.length - 1]
@@ -614,11 +641,30 @@ export function apply(ctx, config) {
       attributes: true, attributeFilter: ['data-ds-theme-source', 'style'],
     })
     enforceLight()
-    const patchAll = () => { patchBrand(); hidePreview(); markSummaryPills(); markAuxiliaryFlows(); markOnPhoto(); hideAppearance(); scheduleHeroLayout() }
-    new MutationObserver(patchAll).observe(document.body, {
-      subtree: true, childList: true,
+    const patchSteps = [patchBrand, hidePreview, markStructure, markAuxiliaryFlows, markOnPhoto, hideAppearance, scheduleHeroLayout]
+    const patchAll = () => {
+      for (const step of patchSteps) {
+        try { step() } catch (error) { console.warn('gtl-background: patch step failed', error) }
+      }
+    }
+    let patchQueued = false
+    const schedulePatch = () => {
+      if (patchQueued) return
+      patchQueued = true
+      requestAnimationFrame(() => {
+        patchQueued = false
+        patchAll()
+      })
+    }
+    new MutationObserver(schedulePatch).observe(document.body, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['class'],
     })
     patchAll()
+    setInterval(() => {
+      for (const step of [markStructure, markAuxiliaryFlows, markOnPhoto]) {
+        try { step() } catch (error) { console.warn('gtl-background: refresh failed', error) }
+      }
+    }, 900)
   })()`
 
   ctx.on('webserver/index-inject', table => {
