@@ -42,18 +42,18 @@ export function apply(ctx, config) {
     --dsw-specific-menu: #fff !important;
     --gtl-chat-meta: #181A1F;
   }
-  .pI_x6G_frame { background: transparent !important; }
-  .wSkVaW_root { background: transparent !important; }
+  [class*=_frame], [class*=_centerCol] { background: transparent !important; }
+  div[data-phase] { background: transparent !important; }
   [class*=_headline], [class*=_headline] * { color: #fff !important; }
   [data-slot="conversation.hero.brand.mark"] { display: none !important; }
   [class*=_heroWorkspaceRow], [class*=_heroWorkspaceRow] * { color: #fff !important; }
   [class*=_heroWorkspaceRow] svg path { stroke: #fff !important; }
   [class*=_pageBody] { background-color: ${tint('#ffffff', 0.88)} !important; }
-  .nUhMVa_panelHost {
+  [class*=_panelHost] {
     background: rgba(255, 255, 255, 0.9) !important;
     color: #1F2937;
   }
-  .wSkVaW_heroWorkspaceRow {
+  [class*=_heroWorkspaceRow] {
     display: inline-flex !important;
     align-items: center;
     align-self: flex-start;
@@ -68,11 +68,11 @@ export function apply(ctx, config) {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  .wSkVaW_heroWorkspaceRow,
-  .wSkVaW_heroWorkspaceRow * {
+  [class*=_heroWorkspaceRow],
+  [class*=_heroWorkspaceRow] * {
     color: #1F2937 !important;
   }
-  .wSkVaW_heroWorkspaceRow svg path {
+  [class*=_heroWorkspaceRow] svg path {
     stroke: #1F2937 !important;
   }
   .gtl-time-panel {
@@ -204,7 +204,7 @@ export function apply(ctx, config) {
     color: #1F2937 !important;
     opacity: 1 !important;
   }
-  .EvIC1a_flowItem.gtl-aux {
+  [class*=_flowItem].gtl-aux {
     box-sizing: border-box;
     margin: 0 !important;
     padding: 4px 10px !important;
@@ -216,29 +216,29 @@ export function apply(ctx, config) {
     color: #4B5563 !important;
     font-size: 11px !important;
   }
-  .EvIC1a_flowItem.gtl-aux-first {
+  [class*=_flowItem].gtl-aux-first {
     margin-top: 4px !important;
     border-radius: 8px 8px 0 0;
   }
-  .EvIC1a_flowItem.gtl-aux-last {
+  [class*=_flowItem].gtl-aux-last {
     margin-bottom: 4px !important;
     border-radius: 0 0 8px 8px;
   }
-  .EvIC1a_flowItem.gtl-aux-single {
+  [class*=_flowItem].gtl-aux-single {
     margin: 4px 0 !important;
     border-radius: 8px;
   }
-  .EvIC1a_flowItem.gtl-aux:not(.gtl-aux-first):not(.gtl-aux-single) {
+  [class*=_flowItem].gtl-aux:not(.gtl-aux-first):not(.gtl-aux-single) {
     border-top-color: transparent !important;
   }
-  .EvIC1a_flowItem.gtl-aux,
-  .EvIC1a_flowItem.gtl-aux * {
+  [class*=_flowItem].gtl-aux,
+  [class*=_flowItem].gtl-aux * {
     color: #4B5563 !important;
     font-size: 11px !important;
     line-height: 1.5;
     opacity: 1 !important;
   }
-  .EvIC1a_flowItem.gtl-aux :is(code, pre, [class*=_contentText], [class*=_command]) {
+  [class*=_flowItem].gtl-aux :is(code, pre, [class*=_contentText], [class*=_command]) {
     display: block;
     max-width: 100%;
     overflow: hidden;
@@ -248,7 +248,7 @@ export function apply(ctx, config) {
     white-space: nowrap;
     text-overflow: ellipsis;
   }
-  .xzv4MW_actions:not(:has(.xzv4MW_endInfo)) {
+  [class*=_actions]:not(:has([class*=_endInfo])) {
     display: inline-flex !important;
     align-items: center;
     gap: 8px;
@@ -261,13 +261,13 @@ export function apply(ctx, config) {
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
-  .EvIC1a_flowItem.gtl-aux-join-running {
+  [class*=_flowItem].gtl-aux-join-running {
     margin-bottom: 0 !important;
     border-bottom-color: transparent !important;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .O_Ebla_title {
+  .gtl-summary-pill {
     box-sizing: border-box;
     width: fit-content;
     max-width: 100%;
@@ -279,14 +279,14 @@ export function apply(ctx, config) {
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
-  .O_Ebla_title,
-  .O_Ebla_title * {
+  .gtl-summary-pill,
+  .gtl-summary-pill * {
     color: #4B5563 !important;
     font-size: 11px !important;
     line-height: 1.5;
     opacity: 1 !important;
   }
-  .EvIC1a_running {
+  [class*=_running] {
     box-sizing: border-box;
     margin: 4px 0 !important;
     padding: 4px 10px !important;
@@ -298,18 +298,18 @@ export function apply(ctx, config) {
     color: #4B5563 !important;
     font-size: 11px !important;
   }
-  .EvIC1a_running,
-  .EvIC1a_running * {
+  [class*=_running],
+  [class*=_running] * {
     color: #4B5563 !important;
     font-size: 11px !important;
     opacity: 1 !important;
   }
-  .EvIC1a_running.gtl-aux-running-connected {
+  [class*=_running].gtl-aux-running-connected {
     margin-top: 0 !important;
     border-top-color: transparent !important;
     border-radius: 0 0 8px 8px;
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) {
+  [class*=_actions]:has([class*=_endInfo]) {
     display: inline-flex !important;
     align-items: center;
     align-self: flex-start;
@@ -326,28 +326,30 @@ export function apply(ctx, config) {
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) button {
+  [class*=_actions]:has([class*=_endInfo]) button {
     color: #1F2937 !important;
     border-radius: 6px;
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) button:hover {
+  [class*=_actions]:has([class*=_endInfo]) button:hover {
     background: rgba(31, 41, 55, 0.08) !important;
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) svg {
+  [class*=_actions]:has([class*=_endInfo]) svg {
     color: #1F2937 !important;
     stroke-width: 1.8px;
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) .xzv4MW_endInfo {
+  [class*=_actions]:has([class*=_endInfo]) [class*=_endInfo] {
     gap: 10px;
     padding-left: 12px;
     border-left: 1px solid rgba(31, 41, 55, 0.16);
   }
-  .xzv4MW_actions:has(.xzv4MW_endInfo) .xzv4MW_endInfo,
-  .xzv4MW_actions:has(.xzv4MW_endInfo) .xzv4MW_endInfo * {
+  [class*=_actions]:has([class*=_endInfo]) [class*=_endInfo],
+  [class*=_actions]:has([class*=_endInfo]) [class*=_endInfo] * {
     color: #4B5563 !important;
     font-size: 11px;
     opacity: 1 !important;
-  }`
+  }
+  [class*=_cubeRow] { display: none !important; }
+  div:has(> [class*=_cubeRow]) { display: none !important; }`
 
   const titleScript = `(() => {
     const imageRoute = ${JSON.stringify(imageRoute)}
@@ -383,8 +385,8 @@ export function apply(ctx, config) {
     let heroLayoutFrame = 0
     let observedCard = null
     const layoutHeroPanels = () => {
-      const row = document.querySelector('.wSkVaW_heroWorkspaceRow')
-      const hero = row?.closest('.wSkVaW_composerHero')
+      const row = document.querySelector('[class*=_heroWorkspaceRow]')
+      const hero = row?.closest('[class*=_composerHero]')
       const card = hero?.querySelector('[data-composer-card]')
       if (!row || !card || row.getBoundingClientRect().width === 0) {
         timePanel.style.display = 'none'
@@ -551,12 +553,18 @@ export function apply(ctx, config) {
         }
       })
     }
+    const hasClassToken = (el, token) => String(el.className).split(/\s+/).some(name => name.endsWith(token))
+    const markSummaryPills = () => {
+      for (const el of document.querySelectorAll('div[data-phase] [class]')) {
+        if (hasClassToken(el, '_title')) el.classList.add('gtl-summary-pill')
+      }
+    }
     const markAuxiliaryFlows = () => {
-      for (const column of document.querySelectorAll('.EvIC1a_column')) {
-        const items = [...column.querySelectorAll('.EvIC1a_flowItem')]
+      for (const column of document.querySelectorAll('div[data-phase] [class*=_column]')) {
+        const items = [...column.querySelectorAll('[class*=_flowItem]')]
         const auxiliary = items.map((item) => {
           item.classList.remove('gtl-aux', 'gtl-aux-first', 'gtl-aux-last', 'gtl-aux-single', 'gtl-aux-join-running')
-          const hasFormalContent = item.querySelector('.TS9iAW_root, [class*=_markdown], [class*=_userRow], [class*=_userStack], [data-turn-process]') !== null
+          const hasFormalContent = item.querySelector('[class*=_actions], [class*=_markdown], [class*=_userRow], [class*=_userStack], [data-turn-process]') !== null
           return Boolean(item.textContent?.trim()) && !hasFormalContent
         })
         items.forEach((item, index) => {
@@ -571,7 +579,7 @@ export function apply(ctx, config) {
             if (last) item.classList.add('gtl-aux-last')
           }
         })
-        const running = column.querySelector('.EvIC1a_running')
+        const running = column.querySelector('[class*=_running]')
         if (running) {
           running.classList.remove('gtl-aux-running-connected')
           const lastItem = items[items.length - 1]
@@ -582,7 +590,31 @@ export function apply(ctx, config) {
         }
       }
     }
-    const patchAll = () => { patchBrand(); hidePreview(); markAuxiliaryFlows(); markOnPhoto(); scheduleHeroLayout() }
+    const hideAppearance = () => {
+      for (const cubeRow of document.querySelectorAll('[class*=_cubeRow]')) {
+        const row = cubeRow.parentElement
+        if (row) row.style.display = 'none'
+      }
+    }
+    const enforceLight = () => {
+      if (document.documentElement.style.colorScheme !== 'light') {
+        document.documentElement.style.colorScheme = 'light'
+      }
+      if (document.documentElement.dataset.dsThemeSource !== 'light') {
+        document.documentElement.dataset.dsThemeSource = 'light'
+      }
+      if (document.body.hasAttribute('data-ds-dark-theme')) {
+        document.body.removeAttribute('data-ds-dark-theme')
+      }
+    }
+    new MutationObserver(enforceLight).observe(document.body, {
+      attributes: true, attributeFilter: ['data-ds-dark-theme'],
+    })
+    new MutationObserver(enforceLight).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-ds-theme-source', 'style'],
+    })
+    enforceLight()
+    const patchAll = () => { patchBrand(); hidePreview(); markSummaryPills(); markAuxiliaryFlows(); markOnPhoto(); hideAppearance(); scheduleHeroLayout() }
     new MutationObserver(patchAll).observe(document.body, {
       subtree: true, childList: true,
     })
