@@ -14,12 +14,13 @@ on:
           - beta
           - both
       platforms:
-        description: Platforms to package (both, windows, or linux)
+        description: Platforms to package (both, windows, mac, or linux)
         type: choice
         default: both
         options:
           - both
           - windows
+          - mac
           - linux
       arch:
         description: Target CPU architecture (both, x64, or arm64)
@@ -64,6 +65,7 @@ jobs:
       channels: ${{ steps.resolve.outputs.channels }}
       archs: ${{ steps.resolve.outputs.archs }}
       run_windows: ${{ steps.resolve.outputs.run_windows }}
+      run_mac: ${{ steps.resolve.outputs.run_mac }}
       run_linux: ${{ steps.resolve.outputs.run_linux }}
       compression: ${{ steps.resolve.outputs.compression }}
       release_tag: ${{ steps.resolve.outputs.release_tag }}
@@ -119,6 +121,7 @@ jobs:
             }
             emit('archs', '["x64","arm64"]')
             emit('run_windows', 'true')
+            emit('run_mac', 'false')
             emit('run_linux', 'true')
             emit('compression', 'normal')
             emit('release_tag', tag)
@@ -146,6 +149,7 @@ jobs:
             emit('channels', JSON.stringify(channels))
             emit('archs', JSON.stringify(archs))
             emit('run_windows', String(platforms === 'both' || platforms === 'windows'))
+            emit('run_mac', String(platforms === 'mac'))
             emit('run_linux', String(platforms === 'both' || platforms === 'linux'))
             emit('compression', compression)
             emit('release_tag', releaseTag)
@@ -155,6 +159,53 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `${out.join('\n')}\n`)
           console.log(out.join('\n'))
           EOF
+
+  # Build an unsigned macOS DMG on Apple Silicon. Uses the smoke packager, which needs no
+  # Apple signing identity or notarization credentials; Gatekeeper must be bypassed manually.
+  package-macos:
+    needs: resolve-release
+    if: needs.resolve-release.outputs.should_run == 'true' && needs.resolve-release.outputs.run_mac == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      DSH_PACKAGE_WORKSPACE: dsh-desktop-next
+      DSH_MAC_SMOKE_ARCH: arm64
+      DSH_MAC_SMOKE_TARGET: dmg
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: recursive
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.22.3
+      - run: corepack enable
+      - name: Resolve the upstream toolchain
+        run: yarn upstream:version
+      - name: Install the packaging workspaces
+        run: yarn workspaces focus ${{ env.DSH_PACKAGE_WORKSPACE }} dsh-plugin-desktop dsh-community-market
+      - run: yarn workspace ${{ env.DSH_PACKAGE_WORKSPACE }} check:mac-package:platform
+      - name: Build the unsigned macOS DMG
+        env:
+          DSH_PACKAGE_CHECK_ALREADY_RAN: '1'
+          DSH_DESKTOP_PACKAGING_RUN_DIR: ${{ runner.temp }}
+        run: yarn workspace ${{ env.DSH_PACKAGE_WORKSPACE }} dist:mac-smoke
+      - name: Write the DMG checksum
+        run: |
+          set -euo pipefail
+          cd "${DSH_PACKAGE_WORKSPACE}/dist/mac-smoke"
+          shasum -a 256 ./*.dmg | tee SHA256SUMS-macos-arm64.txt
+      - name: Upload the macOS DMG
+        uses: actions/upload-artifact@v6
+        with:
+          name: macos-next-arm64
+          path: |
+            ${{ env.DSH_PACKAGE_WORKSPACE }}/dist/mac-smoke/*.dmg
+            ${{ env.DSH_PACKAGE_WORKSPACE }}/dist/mac-smoke/SHA256SUMS-macos-arm64.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
 
   # Build Windows x64 / arm64 unsigned NSIS installer + Portable zip, upload Artifact & attach to Release.
   package-windows:
