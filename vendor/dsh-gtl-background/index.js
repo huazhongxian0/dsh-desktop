@@ -40,6 +40,8 @@ export function apply(ctx, config) {
     --dsw-static-neutral-bluish-50: ${tint('#f9fafb', 0.85)} !important;
     --dsw-specific-sidebar-fill: ${tint('#f9fafb', 0.6)} !important;
     --dsw-specific-menu: #fff !important;
+    --dsw-alias-bg-document-preview: #fff !important;
+    --dsw-alias-bg-presentation-stage: #fff !important;
     --gtl-chat-meta: #181A1F;
   }
   .gtl-clear { background: transparent !important; }
@@ -126,14 +128,11 @@ export function apply(ctx, config) {
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.78) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
   [data-composer-dock],
   [data-composer-dock] * {
     color: #4B5563 !important;
     font-size: 11px !important;
-    opacity: 1 !important;
   }
   [data-composer-card] [class*=_placeholder] { color: rgb(107, 114, 123) !important; }
   [data-composer-card] [class*=_placeholder].gtl-placeholder {
@@ -175,7 +174,6 @@ export function apply(ctx, config) {
   .gtl-on-photo,
   .gtl-on-photo * {
     color: var(--gtl-chat-meta) !important;
-    opacity: 1 !important;
   }
   .gtl-on-photo svg {
     color: var(--gtl-chat-meta) !important;
@@ -202,30 +200,27 @@ export function apply(ctx, config) {
   }
   [data-turn-process], [data-turn-process] * {
     color: #1F2937 !important;
-    opacity: 1 !important;
   }
   [class*=_flowItem].gtl-aux {
     box-sizing: border-box;
     margin: 0 !important;
-    padding: 4px 10px !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    padding: 2px 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 0;
-    background: rgba(255, 255, 255, 0.48) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: #4B5563 !important;
+    background: rgba(255, 255, 255, 0.32) !important;
+    color: #6B7280 !important;
     font-size: 11px !important;
   }
   [class*=_flowItem].gtl-aux-first {
-    margin-top: 4px !important;
+    margin-top: 2px !important;
     border-radius: 8px 8px 0 0;
   }
   [class*=_flowItem].gtl-aux-last {
-    margin-bottom: 4px !important;
+    margin-bottom: 2px !important;
     border-radius: 0 0 8px 8px;
   }
   [class*=_flowItem].gtl-aux-single {
-    margin: 4px 0 !important;
+    margin: 2px 0 !important;
     border-radius: 8px;
   }
   [class*=_flowItem].gtl-aux:not(.gtl-aux-first):not(.gtl-aux-single) {
@@ -233,10 +228,9 @@ export function apply(ctx, config) {
   }
   [class*=_flowItem].gtl-aux,
   [class*=_flowItem].gtl-aux * {
-    color: #4B5563 !important;
+    color: #6B7280 !important;
     font-size: 11px !important;
     line-height: 1.5;
-    opacity: 1 !important;
   }
   [class*=_flowItem].gtl-aux :is(code, pre, [class*=_contentText], [class*=_command]) {
     display: block;
@@ -258,8 +252,6 @@ export function apply(ctx, config) {
     border: 1px solid rgba(255, 255, 255, 0.35) !important;
     border-radius: 999px !important;
     background: rgba(255, 255, 255, 0.78) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
   }
   [class*=_flowItem].gtl-aux-join-running {
     margin-bottom: 0 !important;
@@ -273,36 +265,30 @@ export function apply(ctx, config) {
     max-width: 100%;
     margin: 4px 0;
     padding: 4px 10px !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.48) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.7) !important;
   }
   .gtl-summary-pill,
   .gtl-summary-pill * {
     color: #4B5563 !important;
     font-size: 11px !important;
     line-height: 1.5;
-    opacity: 1 !important;
   }
   .gtl-running {
     box-sizing: border-box;
-    margin: 4px 0 !important;
-    padding: 4px 10px !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    margin: 2px 0 !important;
+    padding: 2px 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.48) !important;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    color: #4B5563 !important;
+    background: rgba(255, 255, 255, 0.32) !important;
+    color: #6B7280 !important;
     font-size: 11px !important;
   }
   .gtl-running,
   .gtl-running * {
     color: #4B5563 !important;
     font-size: 11px !important;
-    opacity: 1 !important;
   }
   .gtl-running.gtl-aux-running-connected {
     margin-top: 0 !important;
@@ -346,10 +332,52 @@ export function apply(ctx, config) {
   [class*=_actions]:has([class*=_endInfo]) [class*=_endInfo] * {
     color: #4B5563 !important;
     font-size: 11px;
-    opacity: 1 !important;
   }
   [class*=_cubeRow] { display: none !important; }
   div:has(> [class*=_cubeRow]) { display: none !important; }
+  [class*=_expandedBody] {
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    border: 0 !important;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85) !important;
+    --dsw-static-neutral-bluish-00: #fff !important;
+    --dsw-static-neutral-bluish-50: #fff !important;
+    --dsw-alias-bg-base: #fff !important;
+    --dsw-alias-bg-module-platform: #fff !important;
+  }
+  [class*=_expandedBody],
+  [class*=_expandedBody] * {
+    color: #4B5563 !important;
+  }
+  [class*=_expandedBody] :is(pre, code, [class*=_code], [class*=_editor], [class*=_preview], [class*=_lines], [class*=_source]) {
+    background: transparent !important;
+    background-image: none !important;
+  }
+  div[data-phase] :is(pre, [class*=_codeBlock], [class*=_codeContainer], [class*=_codeSurface]) {
+    background: rgba(255, 255, 255, 0.85) !important;
+    background-image: none !important;
+  }
+  [class*=_reasoning] {
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85) !important;
+    background-image: none !important;
+    --dsw-static-neutral-bluish-00: #fff !important;
+    --dsw-static-neutral-bluish-50: #fff !important;
+    --dsw-alias-bg-base: #fff !important;
+  }
+  [class*=_reasoning],
+  [class*=_reasoning] * {
+    color: #4B5563 !important;
+  }
+  [class*=_reasoning] :is(pre, code, [class*=_markdown], [class*=_content]) {
+    background: transparent !important;
+    background-image: none !important;
+  }
   [class*=_flowItem].gtl-aux .gtl-summary-pill,
   .gtl-running .gtl-summary-pill,
   [class*=_flowItem].gtl-aux [data-turn-process],
@@ -536,17 +564,11 @@ export function apply(ctx, config) {
         }
       }
     }
+    const surfaceSelector = '[data-composer-card], [class*=_markdown], [class*=_bubble], [class*=_userRow], [class*=_userStack], [class*=_sidebarCol], [class*=_pageBody], [class*=_panelHost], [class*=_expandedBody], [class*=_reasoning], .gtl-aux, .gtl-running, .gtl-summary-pill, [data-turn-process], [class*=_actions]'
     const hasSurface = (el, stopAt) => {
-      let node = el
-      while (node && node !== document.body && node !== stopAt) {
-        const cs = getComputedStyle(node)
-        const bg = cs.backgroundColor
-        const m = bg.match(/rgba?\\((\\d+), (\\d+), (\\d+)(?:[, /]+([\\d.]+))?\\)/)
-        if (m && (m[4] === undefined ? 1 : parseFloat(m[4])) > 0.15) return true
-        if (cs.backgroundImage !== 'none') return true
-        node = node.parentElement
-      }
-      return false
+      const hit = el.closest(surfaceSelector)
+      if (!hit) return false
+      return !stopAt || stopAt.contains(hit)
     }
     let onPhotoQueued = false
     const markOnPhoto = () => {
@@ -571,18 +593,19 @@ export function apply(ctx, config) {
       })
     }
     const hasClassToken = (el, token) => String(el.className).split(/\s+/).some(name => name.endsWith(token))
+    const structured = new WeakSet()
     const markStructure = () => {
       for (const el of document.querySelectorAll('[class]')) {
+        if (structured.has(el)) continue
+        structured.add(el)
         const names = String(el.className).split(/\s+/)
-        if (names.some(name => name.endsWith('_title') && el.closest('div[data-phase]'))) {
-          el.classList.add('gtl-summary-pill')
+        if (names.some(name => name.endsWith('_title'))) {
+          if (el.closest('div[data-phase]')) el.classList.add('gtl-summary-pill')
         }
         if (names.some(name => name.endsWith('_frame') || name.endsWith('_centerCol'))) {
           el.classList.add('gtl-clear')
         } else if (names.some(name => name.endsWith('_running'))) {
           el.classList.add('gtl-running')
-        } else if (names.some(name => name.endsWith('_actions'))) {
-          el.classList.add('gtl-actions')
         }
       }
     }
@@ -647,24 +670,23 @@ export function apply(ctx, config) {
         try { step() } catch (error) { console.warn('gtl-background: patch step failed', error) }
       }
     }
-    let patchQueued = false
+    let patchTimer = 0
     const schedulePatch = () => {
-      if (patchQueued) return
-      patchQueued = true
-      requestAnimationFrame(() => {
-        patchQueued = false
+      if (patchTimer) return
+      patchTimer = setTimeout(() => {
+        patchTimer = 0
         patchAll()
-      })
+      }, 150)
     }
     new MutationObserver(schedulePatch).observe(document.body, {
-      subtree: true, childList: true, attributes: true, attributeFilter: ['class'],
+      subtree: true, childList: true,
     })
     patchAll()
     setInterval(() => {
       for (const step of [markStructure, markAuxiliaryFlows, markOnPhoto]) {
         try { step() } catch (error) { console.warn('gtl-background: refresh failed', error) }
       }
-    }, 900)
+    }, 3000)
   })()`
 
   ctx.on('webserver/index-inject', table => {
